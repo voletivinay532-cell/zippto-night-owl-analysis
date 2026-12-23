@@ -1,0 +1,258 @@
+{
+  "stats": {
+    "raw_rows": 340249,
+    "raw_utc_rows": 102224,
+    "duplicate_rows_removed": 3702,
+    "duplicate_rows_byte_identical": 1133,
+    "duplicate_order_ids": 3702,
+    "test_rows_removed": 900,
+    "city_values_canonicalised": 100931,
+    "rows_after_cleaning": 335647,
+    "delivered_orders": 316981,
+    "refund_rows": 10005,
+    "cancelled_orders": 8661,
+    "first_order_ist": "2026-08-03 06:00:31",
+    "last_order_ist": "2026-11-23 05:03:47",
+    "extra": {
+      "refunds_without_base_order": 0
+    }
+  },
+  "nights_since_launch": 56,
+  "night_enabled_stores": 16,
+  "answers": {
+    "1": {
+      "question": "How many delivered orders are there after cleaning (all 16 weeks)?",
+      "answer": "316,981 delivered orders",
+      "value": 316981
+    },
+    "2": {
+      "question": "What is the net GMV (GMV minus refunds) by city since launch? Rank the cities.",
+      "answer": "Bengaluru \u20b932,123,771.74 > Mumbai \u20b929,164,027.49 > Gurugram \u20b917,017,372.66 > Hyderabad \u20b916,815,852.52",
+      "value": {
+        "Bengaluru": 32123771.74,
+        "Mumbai": 29164027.49,
+        "Gurugram": 17017372.66,
+        "Hyderabad": 16815852.52
+      }
+    },
+    "3": {
+      "question": "What share of orders since launch are night orders (%)?",
+      "answer": "16.89% (29,343 of 173,726 delivered orders since launch)",
+      "value": 16.8904
+    },
+    "4": {
+      "question": "What is the average order value (GMV) of night orders and of day orders since launch?",
+      "answer": "Night \u20b9475.08 \u00b7 Day \u20b9575.30",
+      "value": {
+        "night": 475.08,
+        "day": 575.3
+      }
+    },
+    "5": {
+      "question": "What is the on-time % (delivered within the promised minutes) for night and for day orders since launch?",
+      "answer": "Night 80.31% \u00b7 Day 66.58%",
+      "value": {
+        "night": 80.3122,
+        "day": 66.584
+      }
+    },
+    "6": {
+      "question": "What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider, packaging and night store cost, including store-nights with no orders)?",
+      "answer": "Night \u20b9-21.52 \u00b7 Day \u20b997.17",
+      "value": {
+        "night": -21.52,
+        "day": 97.17,
+        "night_total": -631513.43,
+        "day_total": 14030313.76,
+        "night_store_cost_total": 2060800.0
+      }
+    },
+    "7": {
+      "question": "Which city has the most negative contribution margin per night order?",
+      "answer": "Hyderabad: \u20b9-52.14 per night order",
+      "value": {
+        "city": "Hyderabad",
+        "per_night_order": -52.14,
+        "all": {
+          "Hyderabad": -52.14,
+          "Gurugram": -50.65,
+          "Mumbai": -9.41,
+          "Bengaluru": -1.77
+        }
+      }
+    },
+    "8": {
+      "question": "What is the night repeat rate: of customers with at least one night order since launch, what % placed 2 or more?",
+      "answer": "85.72% (7,687 of 8,968 night customers)",
+      "value": {
+        "repeat_rate": 85.7159,
+        "customers_with_night_order": 8968,
+        "customers_with_two_or_more": 7687
+      }
+    },
+    "9": {
+      "question": "What is the refund rate (refunded GMV as % of GMV) for night and for day orders since launch?",
+      "answer": "Night 2.72% \u00b7 Day 1.81%",
+      "value": {
+        "night": 2.7188,
+        "day": 1.8104
+      }
+    },
+    "10": {
+      "question": "How many duplicate order rows did you remove?",
+      "answer": "3,702 duplicate rows (3,702 order ids captured twice; 1,133 of the pairs were byte-identical)",
+      "value": {
+        "duplicate_rows_removed": 3702,
+        "duplicate_order_ids": 3702,
+        "byte_identical_pairs": 1133
+      }
+    },
+    "11": {
+      "question": "How many raw rows have timestamps stamped in UTC?",
+      "answer": "102,224 raw rows",
+      "value": 102224
+    },
+    "12": {
+      "question": "Experiment: how many night orders per assigned user did the free-delivery group and the control group place since launch, and what is the % lift?",
+      "answer": "Free delivery 0.7467 \u00b7 Control 0.6501 \u00b7 lift 14.85%",
+      "value": {
+        "free_delivery_per_user": 0.7467,
+        "control_per_user": 0.6501,
+        "lift_pct": 14.855
+      }
+    }
+  },
+  "economics": {
+    "night_cm_per_order": -21.52177451521658,
+    "day_cm_per_order": 97.17427785265576,
+    "night_total": -631513.4296000001,
+    "store_total": 2060800.0,
+    "verdict_positive": false
+  },
+  "experiment": {
+    "conversion": {
+      "free": 0.21528106929566784,
+      "control": 0.2117500717634676,
+      "diff": 0.0035309975322002363,
+      "diff_ci": [
+        -0.004307049686671501,
+        0.011369044751071974
+      ],
+      "relative_lift": 0.016675307369645065,
+      "relative_ci": [
+        -0.020340251367105266,
+        0.05369086610639551
+      ],
+      "z": 0.8829200723548178,
+      "p_value": 0.37727945772138965,
+      "test": "two-proportion z-test (pooled SE), 95% CI on the difference"
+    },
+    "frequency": {
+      "free": 0.74670584889563,
+      "control": 0.6501291742416994,
+      "diff": 0.0965766746539306,
+      "diff_ci": [
+        0.06696087890012478,
+        0.12619247040773643
+      ],
+      "relative_lift": 0.1485499781894516,
+      "relative_ci": [
+        0.10299626836194041,
+        0.19410368801696276
+      ],
+      "z": 6.391413745619907,
+      "p_value": 1.643589865088116e-10,
+      "test": "Welch t statistic, normal approximation (n > 20,000 per arm)"
+    },
+    "aov": {
+      "free": 475.5359407134696,
+      "control": 474.54272205460296,
+      "diff": 0.9932186588666241,
+      "diff_ci": [
+        -4.188945507080009,
+        6.175382824813257
+      ],
+      "relative_lift": 0.0020930015627809795,
+      "relative_ci": [
+        -0.008827330633042583,
+        0.013013333758604542
+      ],
+      "z": 0.37564861664241694,
+      "p_value": 0.7071781425439947,
+      "test": "Welch t statistic, normal approximation (n > 20,000 per arm)"
+    },
+    "margin_per_user": {
+      "free": 27.821053189875816,
+      "control": 40.29843987178261,
+      "diff": -12.477386681906797,
+      "diff_ci": [
+        -14.15539610835142,
+        -10.799377255462174
+      ],
+      "relative_lift": -0.30962455920393067,
+      "relative_ci": [
+        -0.35126412221886477,
+        -0.2679849961889966
+      ],
+      "z": -14.573951809992474,
+      "p_value": 4.113884401162957e-48,
+      "test": "Welch t statistic, normal approximation (n > 20,000 per arm)"
+    },
+    "novelty_trend": {
+      "slope_per_week": -0.04257947976814222,
+      "slope_ci": [
+        -0.05884181182719632,
+        -0.026317147709088117
+      ],
+      "p_value": 2.870583398876596e-07,
+      "first_two_weeks_lift": 0.31880824165644017,
+      "last_two_weeks_lift": 0.03718992820301398,
+      "test": "OLS of weekly relative lift on week index, normal approximation"
+    },
+    "randomisation": {
+      "city_chi2": 2.4061572696258606,
+      "city_chi2_p": 0.6615148324647817
+    }
+  },
+  "novelty": {
+    "slope_per_week": -0.04257947976814222,
+    "slope_ci": [
+      -0.05884181182719632,
+      -0.026317147709088117
+    ],
+    "p_value": 2.870583398876596e-07,
+    "first_two_weeks_lift": 0.31880824165644017,
+    "last_two_weeks_lift": 0.03718992820301398,
+    "test": "OLS of weekly relative lift on week index, normal approximation"
+  },
+  "forecast": [
+    {
+      "week": 17,
+      "forecast_night_orders": 3511.9816200371206,
+      "low_95": 3395.060568322506,
+      "high_95": 3628.9026717517354
+    },
+    {
+      "week": 18,
+      "forecast_night_orders": 3484.1815404390404,
+      "low_95": 3318.8302033773057,
+      "high_95": 3649.532877500775
+    },
+    {
+      "week": 19,
+      "forecast_night_orders": 3456.3814608409607,
+      "low_95": 3253.868258796859,
+      "high_95": 3658.894662885062
+    },
+    {
+      "week": 20,
+      "forecast_night_orders": 3428.581381242881,
+      "low_95": 3194.739277813651,
+      "high_95": 3662.423484672111
+    }
+  ],
+  "dashboard": {
+    "dashboard_rows": 326986,
+    "dashboard_bytes": 11385001
+  }
+}

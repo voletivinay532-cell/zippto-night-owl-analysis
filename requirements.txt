@@ -1,0 +1,8 @@
+# Runtime and analysis. numpy and pandas are ranges so the host resolves a wheel
+# for its own Python instead of compiling from source; the rest are pinned.
+numpy>=1.26,<3
+pandas>=2.2,<3
+streamlit>=1.60,<2
+plotly>=5.20,<7
+requests>=2.31,<3
+pytest>=8,<9

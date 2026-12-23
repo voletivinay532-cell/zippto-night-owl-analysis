@@ -1,0 +1,13 @@
+qid,question,answer
+1,How many delivered orders are there after cleaning (all 16 weeks)?,"316,981 delivered orders"
+2,What is the net GMV (GMV minus refunds) by city since launch? Rank the cities.,"Bengaluru ₹32,123,771.74 > Mumbai ₹29,164,027.49 > Gurugram ₹17,017,372.66 > Hyderabad ₹16,815,852.52"
+3,What share of orders since launch are night orders (%)?,"16.89% (29,343 of 173,726 delivered orders since launch)"
+4,What is the average order value (GMV) of night orders and of day orders since launch?,Night ₹475.08 · Day ₹575.30
+5,What is the on-time % (delivered within the promised minutes) for night and for day orders since launch?,Night 80.31% · Day 66.58%
+6,"What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider, packaging and night store cost, including store-nights with no orders)?",Night ₹-21.52 · Day ₹97.17
+7,Which city has the most negative contribution margin per night order?,Hyderabad: ₹-52.14 per night order
+8,"What is the night repeat rate: of customers with at least one night order since launch, what % placed 2 or more?","85.72% (7,687 of 8,968 night customers)"
+9,What is the refund rate (refunded GMV as % of GMV) for night and for day orders since launch?,Night 2.72% · Day 1.81%
+10,How many duplicate order rows did you remove?,"3,702 duplicate rows (3,702 order ids captured twice; 1,133 of the pairs were byte-identical)"
+11,How many raw rows have timestamps stamped in UTC?,"102,224 raw rows"
+12,"Experiment: how many night orders per assigned user did the free-delivery group and the control group place since launch, and what is the % lift?",Free delivery 0.7467 · Control 0.6501 · lift 14.85%

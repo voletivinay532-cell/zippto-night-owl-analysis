@@ -137,11 +137,19 @@ c4.metric("On-time", f"{m['on_time']:.1f}%")
 
 c5, c6, c7, c8 = st.columns(4)
 c5.metric("CM / order (before store cost)", f"\u20b9{m['cm_excl']:,.2f}")
-c6.metric(
-    "CM / order (with night store cost)",
-    f"\u20b9{m['cm_incl']:,.2f}",
-    help=f"Night orders carry \u20b9{store_per_night_order:,.2f} of the fixed night store bill each.",
-)
+if since_launch_only:
+    c6.metric(
+        "CM / order (with night store cost)",
+        f"\u20b9{m['cm_incl']:,.2f}",
+        help=f"Night orders carry \u20b9{store_per_night_order:,.2f} of the fixed night store bill each.",
+    )
+else:
+    c6.metric(
+        "CM / order (with night store cost)",
+        "n/a",
+        help="The night store bill only exists from launch, so this figure is shown on the "
+        "since-launch view. Before launch there were no night stores to pay for.",
+    )
 c7.metric("Night share", f"{m['night_share']:.1f}%")
 c8.metric("Night repeat rate", "n/a" if np.isnan(m["repeat"]) else f"{m['repeat']:.1f}%")
 

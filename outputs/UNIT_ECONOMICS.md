@@ -68,7 +68,7 @@ Every city carries four night-enabled stores, so every city has roughly the same
 
 ## Are night orders margin-positive?
 
-No. Night orders lose **₹21.52 per order** (₹-631,513.43 across 29,343 night orders), while day orders earn ₹97.17 per order.
+No. Night orders lose **₹21.52 per order** (-₹631,513.43 across 29,343 night orders), while day orders earn ₹97.17 per order.
 
 Split the loss in two. Before the night store cost, a night order earns **₹48.71** of contribution, which is positive but less than half the day figure (₹97.17), because night riders cost ₹58 an order against ₹35 and the night basket is smaller (₹475 against ₹575). The remaining ₹70.23 per order is the fixed night store cost, and that is what turns a thin positive into a loss.
 

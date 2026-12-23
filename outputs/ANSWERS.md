@@ -11,8 +11,8 @@ Definitions used throughout: **night** = placed 00:00-04:00 IST, everything else
 | 3 | What share of orders since launch are night orders (%)? | **16.89% (29,343 of 173,726 delivered orders since launch)** | <code>d = delivered[delivered.since_launch]<br>d.is_night.mean() * 100   # night = 00:00-04:00 IST</code> |
 | 4 | What is the average order value (GMV) of night orders and of day orders since launch? | **Night ₹475.08 · Day ₹575.30** | <code>d = delivered[delivered.since_launch]<br>d.groupby('is_night').gmv.mean()</code> |
 | 5 | What is the on-time % (delivered within the promised minutes) for night and for day orders since launch? | **Night 80.31% · Day 66.58%** | <code>d = delivered[delivered.since_launch]<br>d['on_time'] = d.delivered_minutes <= d.promised_minutes<br>d.groupby('is_night').on_time.mean() * 100</code> |
-| 6 | What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider, packaging and night store cost, including store-nights with no orders)? | **Night ₹-21.52 · Day ₹97.17** | <code>d['net_revenue'] = 0.22 * (d.gmv - d.discount) + d.delivery_fee<br>d['rider_cost']  = d.hour_ist.map(rider_cost_by_hour)<br>night_store_cost = 2300 * 16 night-enabled stores * nights_since_launch<br>cm = net_revenue - rider_cost - 7.0 [- night_store_cost for night]<br>cm.groupby('is_night').sum() / orders_per_segment</code> |
-| 7 | Which city has the most negative contribution margin per night order? | **Hyderabad: ₹-52.14 per night order** | <code>night = d[d.is_night]<br>store_cost = 2300 * night_stores_in_city * nights_since_launch<br>(night.groupby('city').contribution_before_store.sum() - store_cost) / night.groupby('city').size()</code> |
+| 6 | What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider, packaging and night store cost, including store-nights with no orders)? | **Night -₹21.52 · Day ₹97.17** | <code>d['net_revenue'] = 0.22 * (d.gmv - d.discount) + d.delivery_fee<br>d['rider_cost']  = d.hour_ist.map(rider_cost_by_hour)<br>night_store_cost = 2300 * 16 night-enabled stores * nights_since_launch<br>cm = net_revenue - rider_cost - 7.0 [- night_store_cost for night]<br>cm.groupby('is_night').sum() / orders_per_segment</code> |
+| 7 | Which city has the most negative contribution margin per night order? | **Hyderabad: -₹52.14 per night order** | <code>night = d[d.is_night]<br>store_cost = 2300 * night_stores_in_city * nights_since_launch<br>(night.groupby('city').contribution_before_store.sum() - store_cost) / night.groupby('city').size()</code> |
 | 8 | What is the night repeat rate: of customers with at least one night order since launch, what % placed 2 or more? | **85.72% (7,687 of 8,968 night customers)** | <code>night = delivered[delivered.since_launch & delivered.is_night]<br>per_customer = night.groupby('customer_id').size()<br>(per_customer >= 2).mean() * 100</code> |
 | 9 | What is the refund rate (refunded GMV as % of GMV) for night and for day orders since launch? | **Night 2.72% · Day 1.81%** | <code>gmv      = delivered[delivered.since_launch].groupby('is_night').gmv.sum()<br>refunded = -refunds[refunds.base_since_launch].groupby('base_is_night').gmv.sum()<br>refunded / gmv * 100</code> |
 | 10 | How many duplicate order rows did you remove? | **3,702 duplicate rows (3,702 order ids captured twice; 1,133 of the pairs were byte-identical)** | <code>raw.duplicated(subset=['order_id']).sum()   # extra rows for the same order<br>raw.duplicated().sum()                      # identical in every column</code> |
@@ -56,7 +56,7 @@ GMV is the gross value before discounts, as the brief defines it (29,343 night o
 
 ### Q6. What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider, packaging and night store cost, including store-nights with no orders)?
 
-**Answer: Night ₹-21.52 · Day ₹97.17**
+**Answer: Night -₹21.52 · Day ₹97.17**
 
 Night store cost is ₹2,060,800.00: 16 night-enabled stores × 56 nights since launch × ₹2,300, charged in full including store-nights with no orders. Refunds are not netted out of revenue here (see the note under the table).
 
@@ -67,7 +67,7 @@ Night store cost is ₹2,060,800.00: 16 night-enabled stores × 56 nights since 
 
 ### Q7. Which city has the most negative contribution margin per night order?
 
-**Answer: Hyderabad: ₹-52.14 per night order**
+**Answer: Hyderabad: -₹52.14 per night order**
 
 Each city has 4 night-enabled stores, so the per-order store charge falls hardest on the cities with the fewest night orders.
 
@@ -121,10 +121,10 @@ Denominator is every assigned user in the group, including those who never order
 ## Where the questions were ambiguous
 
 - **Q3, what counts as an order.** The answer uses delivered orders since launch, the base every other question uses. Counting every placed order since launch, cancelled ones included, gives 17.40% instead of 16.89%.
-- **Q6, refunds.** The brief defines net revenue as 22% of (GMV − discount) plus the delivery fee, and does not net refunds, so the table keeps them out. Netting the refunded GMV out of revenue instead gives night ₹-24.36 and day ₹94.88 per order: the verdict does not change, the night loss is slightly larger.
-- **Q6, how many nights to charge.** Night store cost covers 56 nights, from launch to the last delivered order. A handful of rows carry timestamps into the early hours of 23 November from the UTC-stamped legacy system, with no delivered order among them; charging that night too would add ₹36,800.00 and move night margin to ₹-22.78 per order.
-- **Q7, how store cost is attributed.** Each city pays for its own 4 night-enabled stores. Spreading the whole night store cost evenly across every night order instead (₹70.23 per order) ranks the cities the same way, worst first: Gurugram ₹-22.55, Mumbai ₹-22.22, Bengaluru ₹-20.84, Hyderabad ₹-20.58.
+- **Q6, refunds.** The brief defines net revenue as 22% of (GMV − discount) plus the delivery fee, and does not net refunds, so the table keeps them out. Netting the refunded GMV out of revenue instead gives night -₹24.36 and day ₹94.88 per order: the verdict does not change, the night loss is slightly larger.
+- **Q6, how many nights to charge.** Night store cost covers 56 nights, from launch to the last delivered order. A handful of rows carry timestamps into the early hours of 23 November from the UTC-stamped legacy system, with no delivered order among them; charging that night too would add ₹36,800.00 and move night margin to -₹22.78 per order.
+- **Q7, how store cost is attributed.** Each city pays for its own 4 night-enabled stores, which is the honest reading of a per-store cost sheet and is what makes the answer Hyderabad. Charging every night order the same share of the whole bill instead (₹70.23 per order) compresses the spread to about ₹2 a city and puts Hyderabad last rather than first: Gurugram -₹22.55, Mumbai -₹22.22, Bengaluru -₹20.84, Hyderabad -₹20.58. That version answers a different question, how the cities compare on order-level economics, and it hides the store-count effect, which is the one a CFO can act on.
 - **Q10, what counts as a duplicate.** 3,702 rows disappear because they repeat an order id. 1,133 of the pairs are identical in every column; the rest are the same order captured by both the app and the legacy POS, differing only in city spelling, timestamp format and source system. If only byte-identical rows counted, the answer would be 1,133.
 - **Q11, which row count.** 102,224 is the raw count the question asks for. After duplicate removal the same rows number 100,118.
-- **Q12, the denominator.** Every assigned user counts, including those who ordered nothing since launch, which is what 'per assigned user' means. Restricting to users who placed at least one order since launch gives 0.8343 against 0.7268, a lift of 14.80% rather than 14.86%.
+- **Q12, the denominator.** Every assigned user counts, including those who ordered nothing since launch, which is what 'per assigned user' means. Restricting to users who placed at least one order since launch gives 0.8343 against 0.7268, a lift of 14.80% rather than 14.85%.
 - **Q8, a refunded night order.** A customer whose only night order was later refunded still counts as having placed it, because the question asks about orders placed. Counting only orders that stuck would lower the repeat rate by under a percentage point.

@@ -85,11 +85,14 @@ def _sensitivities(c, answers) -> list[str]:
         - uniform
     ).sort_values()
     notes.append(
-        f"**Q7, how store cost is attributed.** Each city pays for its own 4 night-enabled stores. "
-        f"Spreading the whole night store cost evenly across every night order instead "
-        f"({inr(uniform)} per order) ranks the cities the same way, worst first: "
+        f"**Q7, how store cost is attributed.** Each city pays for its own 4 night-enabled stores, "
+        f"which is the honest reading of a per-store cost sheet and is what makes the answer "
+        f"Hyderabad. Charging every night order the same share of the whole bill instead "
+        f"({inr(uniform)} per order) compresses the spread to about \u20b92 a city and puts "
+        f"Hyderabad last rather than first: "
         + ", ".join(f"{c_} {inr(v)}" for c_, v in per_city.items())
-        + "."
+        + ". That version answers a different question, how the cities compare on order-level "
+        "economics, and it hides the store-count effect, which is the one a CFO can act on."
     )
 
     # Q10: byte-identical duplicates only

@@ -30,7 +30,8 @@ class Answer:
 
 # --------------------------------------------------------------- formatting
 def inr(x: float, dp: int = 2) -> str:
-    return f"\u20b9{x:,.{dp}f}"
+    """Rupees, with the sign in front of the symbol."""
+    return f"-\u20b9{abs(x):,.{dp}f}" if x < 0 else f"\u20b9{x:,.{dp}f}"
 
 
 def pct(x: float, dp: int = 2) -> str:
@@ -414,7 +415,7 @@ def q12_experiment(c: CleanData) -> Answer:
     table["night_orders_per_user"] = table["night_orders"] / table["assigned_users"]
     free = float(table.loc["free_delivery", "night_orders_per_user"])
     control = float(table.loc["control", "night_orders_per_user"])
-    lift = (free / control - 1) * 100
+    lift = round((free / control - 1) * 100, 2)
     return Answer(
         qid=12,
         question=(

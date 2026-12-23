@@ -58,7 +58,7 @@
     },
     "6": {
       "question": "What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider, packaging and night store cost, including store-nights with no orders)?",
-      "answer": "Night \u20b9-21.52 \u00b7 Day \u20b997.17",
+      "answer": "Night -\u20b921.52 \u00b7 Day \u20b997.17",
       "value": {
         "night": -21.52,
         "day": 97.17,
@@ -69,7 +69,7 @@
     },
     "7": {
       "question": "Which city has the most negative contribution margin per night order?",
-      "answer": "Hyderabad: \u20b9-52.14 per night order",
+      "answer": "Hyderabad: -\u20b952.14 per night order",
       "value": {
         "city": "Hyderabad",
         "per_night_order": -52.14,
@@ -118,7 +118,7 @@
       "value": {
         "free_delivery_per_user": 0.7467,
         "control_per_user": 0.6501,
-        "lift_pct": 14.855
+        "lift_pct": 14.85
       }
     }
   },

@@ -932,7 +932,7 @@ def render_ask_tab(orders: pd.DataFrame, costs: dict, experiment_summary: pd.Dat
     examples = SUGGESTIONS[:6]
     cols = st.columns(2)
     for i, example in enumerate(examples):
-        if cols[i % 3].button(example, key=f"ask_example_{i}", width="stretch"):
+        if cols[i % len(cols)].button(example, key=f"ask_example_{i}", width="stretch"):
             question = example
 
     with st.form("ask_form", clear_on_submit=True):

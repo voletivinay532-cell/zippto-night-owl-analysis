@@ -43,10 +43,23 @@ Every answer, with the query that produced it and the interpretation used where 
 | `MEMO.md` | One-page CFO memo: the decision, three pieces of evidence, the risks |
 | `AI_JUDGEMENT.md` | Where AI helped on this build, how it was checked, and where it was wrong |
 | `NIGHT_FORECAST.md` | Four-week night demand forecast |
-| `app.py` | Streamlit dashboard: filters by city, hour band, week and experiment group, with drill-down |
+| `app.py` | Streamlit dashboard: five analysis tabs plus the ask-the-data tab, filtered by city, hour band, week and experiment group, with drill-down |
+| `src/zippto/ask.py` | The ask-the-data layer: a guarded router from a plain-English question to one vetted query over the cleaned table, and the tab that renders it |
 | `src/zippto/` | The pipeline: download, cleaning, data-quality log, twelve answers, unit economics, experiment, forecast |
 | `data/sample/` | A 12,689-row committed sample so tests and CI run without the 37 MB download |
-| `tests/` | 19 tests: cleaning rules, metric identities, and an end-to-end run on the sample |
+| `tests/` | 44 tests: cleaning rules, metric identities, an end-to-end run on the sample, and the ask-the-data answers pinned to the published figures |
+
+## Ask the data
+
+The sixth tab answers a plain-English question about the cleaned data and shows the answer, the number and the code that produced it together.
+
+It is a **guarded** layer, not an open-ended agent. Each question is matched to one of the vetted queries in `src/zippto/ask.py`, which runs in pandas over the same cleaned table the other five tabs read. Nothing typed into the box is executed: no generated SQL, no `eval`, no language-model call at request time, so the tab cannot invent a number, reach a column that is not in the data, or write anything.
+
+**What it answers:** delivered order counts, net GMV in total and by city, AOV, contribution margin per order before and after the night store bill, night share, night against day side by side, night contribution per order by city, repeat rate, on-time percentage, refund rate, the night store bill and its break-even lift, and the free-delivery experiment readout. Naming a city narrows an answer to that city; asking for "all 16 weeks" moves the scope off the since-launch default.
+
+**What it refuses, on purpose:** forecasts and projections, individual customers or orders, free-form SQL, and any question that needs a column the dataset does not have (acquisition cost, marketing spend, rider wages, competitors, weather). It also declines to rebuild the two cleaning counts that exist only in the raw file, and points at DATA_QUALITY.md instead.
+
+Every reply prints the code that ran, so a reader can reproduce the number, and `tests/test_ask.py` pins twelve of its answers to the published figures in ANSWERS.md.
 
 ## Reproduce the whole run
 
@@ -83,3 +96,4 @@ The full 37 MB orders file is **not** committed. `data/sample/` holds a determin
 - Contribution margin, not profit: no customer acquisition cost, no rider utilisation or idle time, no app or support cost.
 - The night store cost is taken from the supplied cost sheet as a per-store-per-night charge. If part of that bill is sunk (a lease), the saving from stopping a night shift is smaller than modelled here.
 - The experiment is measured on orders, not on lifetime value. A customer acquired at night may be worth more or less later, and this data cannot say.
+- The ask tab answers a closed set of questions. Phrasing outside that set gets a refusal rather than a guess, so the failure mode is a question it could have answered but did not recognise, never a number it made up.

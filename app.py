@@ -7,6 +7,7 @@ outputs with `python -m zippto.pipeline --download`.
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +18,9 @@ import streamlit as st
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "outputs" / "dashboard"
+
+sys.path.insert(0, str(ROOT / "src"))
+from zippto.ask import render_ask_tab  # noqa: E402  (path is set above for Streamlit Cloud)
 
 LAUNCH = pd.Timestamp("2026-09-28 00:00:00")
 NIGHT_COLOR = "#1f3b73"
@@ -153,8 +157,8 @@ else:
 c7.metric("Night share", f"{m['night_share']:.1f}%")
 c8.metric("Night repeat rate", "n/a" if np.isnan(m["repeat"]) else f"{m['repeat']:.1f}%")
 
-tab_overview, tab_city, tab_hours, tab_experiment, tab_answers = st.tabs(
-    ["Overview", "City", "Hours", "Experiment", "Answers"]
+tab_overview, tab_city, tab_hours, tab_experiment, tab_answers, tab_ask = st.tabs(
+    ["Overview", "City", "Hours", "Experiment", "Answers", "Ask the data"]
 )
 
 # ----------------------------------------------------------------- overview
@@ -412,6 +416,10 @@ with tab_answers:
         answers.rename(columns={"qid": "#", "question": "Question", "answer": "Answer"}),
         width="stretch", hide_index=True,
     )
+
+# -------------------------------------------------------------- ask the data
+with tab_ask:
+    render_ask_tab(orders, costs, exp_summary)
 
 st.divider()
 st.caption(

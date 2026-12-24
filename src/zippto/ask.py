@@ -710,8 +710,8 @@ class AskEngine:
             f"Free delivery lifted night orders per assigned user from {row['control']:.4f} to "
             f"{row['free_delivery']:.4f}, +{row['relative_lift_pct']:.2f}% (95% CI "
             f"{row['relative_ci_low_pct']:.2f}% to {row['relative_ci_high_pct']:.2f}%, p = {row['p_value']:.1e}). "
-            f"It also cut contribution per assigned user by {inr(float(cm_row['difference']))} "
-            f"({cm_row['relative_lift_pct']:.0f}%), and conversion is statistically flat "
+            f"It also cut contribution per assigned user by {inr(abs(float(cm_row['difference'])))} "
+            f"({abs(float(cm_row['relative_lift_pct'])):.0f}%), and conversion is statistically flat "
             f"({conv['relative_lift_pct']:+.2f}%, p = {conv['p_value']:.2f})."
         )
         if breakeven:
@@ -930,7 +930,7 @@ def render_ask_tab(orders: pd.DataFrame, costs: dict, experiment_summary: pd.Dat
 
     question = None
     examples = SUGGESTIONS[:6]
-    cols = st.columns(3)
+    cols = st.columns(2)
     for i, example in enumerate(examples):
         if cols[i % 3].button(example, key=f"ask_example_{i}", width="stretch"):
             question = example

@@ -27,6 +27,24 @@ Four times, and each one is a lesson about trusting plausible output.
 
 **4. It overstated the break-even volume.** The first draft said the night operation needed "about 144% more volume" to cover its store cost. It needs 1.44 times the volume, which is 44% more. The formula was right and the sentence was wrong, which is the harder kind of error to catch, because the code was never the problem.
 
+## The ask-the-data tab: the judgement call that mattered
+
+The bonus item was a chat over the data. The obvious build is a language model that writes a query and reads a number back. That is the build this project did not ship, on purpose: a model answering from a table produces a number nobody can audit, and on a page about a real P&L an unauditable number is worse than no answer.
+
+What shipped instead is a guarded layer. The language understanding happens once, at build time, when the questions were enumerated and each one turned into a vetted pandas query. At request time a router matches the wording to one of those queries and runs it. The tab prints the number, the sentence that interprets it and the code that produced it, so a reader can check the answer instead of trusting it.
+
+Three properties fall out of that choice:
+
+- **It cannot invent a number.** There is no generation step in the request path. Every reply is the output of code written, read and tested in advance.
+- **It cannot leave the dataset.** The router only reaches columns in the cleaned table, so a question about acquisition cost, rider wages or the weather has no query to match and is refused in words.
+- **It cannot write, and it cannot be talked into running a query.** Nothing typed into the box is executed: SQL, shell syntax and raw order or customer ids are refused explicitly.
+
+The cost is coverage. Phrasing the router has not seen falls back to a refusal even when the answer exists, which is the failure mode chosen deliberately: a false refusal costs a rephrase, a wrong number costs the reader's trust in every other number on the page.
+
+**How it was checked.** `tests/test_ask.py` pins twelve of the tab's answers to the figures published in ANSWERS.md, so a drift in the router, a filter or a denominator breaks CI. It also asserts that only the vetted intents can come back whatever the wording, across probes that include SQL, shell syntax, an empty question and a question written in another language, and that every refusal offers what the tab can answer.
+
+**Where it is still weak.** The experiment reply reads the committed readout in `outputs/dashboard/experiment_summary.csv` rather than recomputing per assigned user, because the assignment file is not shipped with the app, and the reply says so. The tab also answers aggregates only: a question that needs a slice the router does not model, such as one store's nights, is out of reach.
+
 ## What that means for this submission
 
 The numbers are reproducible: `python -m zippto.pipeline --download` regenerates every document from the raw file. The judgement calls are written down in ANSWERS.md rather than buried. Where the data cannot answer a question (whether night customers would churn if a city's night service stopped, what a night customer is worth after eight weeks), the documents say so instead of filling the gap with a guess.
